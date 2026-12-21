@@ -437,86 +437,119 @@ button:disabled {
 
 </main>
 
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 
-const sections = [
-{
-    title: "Легкі базові питання",
-    symbol: "✧",
-    description: "Почнемо з чогось простого. Маленькі деталі, звички та вподобання, з яких складається повсякденне життя.",
-    questions: [
-        "Як ти любиш, щоб до тебе зверталися?",
-        "Коли ти почуваєшся найбільш щасливим(-ою)?",
-        "Ти більше жайворонок чи сова?",
-        "Яка твоя улюблена пора року і чому?",
-        "Який жанр музики ти слухаєш найчастіше?",
-        "Яка твоя улюблена страва?",
-        "Ти більше любиш спонтанність чи планування?",
-        "Як виглядає твій ідеальний вихідний?",
-        "Яка маленька річ завжди покращує тобі настрій?",
-        "Якби ти міг(-могла) зараз опинитися будь-де у світі, куди б вирушив(-ла)?"
-    ]
-},
-{
-    title: "Питання про тебе",
-    symbol: "☾",
-    description: "Тут можна трохи заглибитися у власний світ. У твої думки, мрії, спогади та речі, які роблять тебе тобою.",
-    questions: [
-        "Якою своєю рисою характеру ти найбільше пишаєшся?",
-        "Що люди найчастіше неправильно розуміють у тобі?",
-        "Що допомагає тобі почуватися в безпеці?",
-        "Який спогад ти хотів(-ла) б пережити ще раз?",
-        "Чого ти найбільше боїшся втратити?",
-        "Що для тебе означає бути по-справжньому близьким із кимось?",
-        "Чи легко тобі говорити про свої почуття?",
-        "Яку мрію ти поки що нікому або майже нікому не розповідав(-ла)?",
-        "Що ти хотів(-ла) б змінити у своєму житті?",
-        "Яку пораду ти дав(-ла) б собі п'ять років тому?",
-        "Що для тебе означає щастя?",
-        "Яким ти бачиш себе через десять років?"
-    ]
-},
-{
-    title: "Питання про мене",
-    symbol: "♡",
-    description: "А тепер трохи про мене. Мені цікаво дізнатися, як ти мене бачиш, що пам'ятаєш і що хотів(-ла) б запитати.",
-    questions: [
-        "Яке твоє перше враження про мене?",
-        "Що ти подумав(-ла), коли ми вперше познайомилися?",
-        "Які три слова найкраще мене описують?",
-        "Яка моя риса характеру тобі найбільше подобається?",
-        "Чи є щось у мені, що тебе дивує?",
-        "Який спогад зі мною тобі найбільше запам'ятався?",
-        "Яка пісня асоціюється в тебе зі мною?",
-        "Якби ти мав(-ла) описати мене людині, яка ніколи мене не бачила, що б ти сказав(-ла)?",
-        "Чого, на твою думку, мені варто навчитися?",
-        "Що б ти хотів(-ла) мені побажати?",
-        "Чи є щось, що ти давно хотів(-ла) мені сказати, але не було нагоди?",
-        "Чи є питання, яке ти хотів(-ла) б поставити мені?"
-    ]
-}
-];
+const SUPABASE_URL = "https://wkopbamselcbzioykdfn.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_Yleb0V0c9E2_WsPjByHIxg_p8yUmag-";
+
+const db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+let sections = [];
+let questionnaireVersionId = null;
+let questionnaireLoaded = false;
 
 let visitorName = "";
 let currentSection = 0;
 let currentQuestion = 0;
-
-let answers = sections.map(section =>
-    section.questions.map(() => "")
-);
-
+let answers = [];
 let finalMessage = "";
+
+const symbols = {
+    basic: "✧",
+    about_you: "☾",
+    about_me: "♡"
+};
 
 function showScreen(id) {
     document.querySelectorAll(".screen").forEach(screen => {
         screen.classList.remove("active");
     });
+
     document.getElementById(id).classList.add("active");
     window.scrollTo(0, 0);
 }
 
-function enterSpace() {
+async function loadQuestionnaire() {
+    const { data: version, error: versionError } = await db
+        .from("questionnaire_versions")
+        .select("id")
+        .eq("is_active", true)
+        .single();
+
+    if (versionError) throw versionError;
+
+    questionnaireVersionId = version.id;
+
+    const { data: sectionRows, error: sectionError } = await db
+        .from("sections")
+        .select("*")
+        .eq("version_id", questionnaireVersionId)
+        .order("sort_order");
+
+    if (sectionError) throw sectionError;
+
+    const sectionIds = sectionRows.map(section => section.id);
+
+    const { data: questionRows, error: questionError } = await db
+        .from("questions")
+        .select("*")
+        .in("section_id", sectionIds)
+        .order("sort_order");
+
+    if (questionError) throw questionError;
+
+    sections = sectionRows.map(section => ({
+        id: section.id,
+        slug: section.slug,
+        title: section.title,
+        symbol: symbols[section.slug] || "✧",
+        description: section.intro,
+        questions: questionRows
+            .filter(question => question.section_id === section.id)
+            .map(question => ({
+                id: question.id,
+                text: question.question_text
+            }))
+    }));
+
+    if (sections.some(section => section.questions.length === 0)) {
+        throw new Error("У деяких розділах немає запитань.");
+    }
+
+    answers = sections.map(section =>
+        section.questions.map(() => "")
+    );
+
+    // Відновлення незавершених відповідей із цього браузера
+    try {
+        const savedAnswers = JSON.parse(
+            localStorage.getItem("starlittleAnswers")
+        );
+
+        if (Array.isArray(savedAnswers)) {
+            answers = answers.map((section, i) =>
+                section.map((answer, j) =>
+                    savedAnswers[i]?.[j] || answer
+                )
+            );
+        }
+
+        finalMessage =
+            localStorage.getItem("starlittleFinalMessage") || "";
+
+    } catch (e) {
+        console.log("Не вдалося відновити попередні відповіді.");
+    }
+
+    questionnaireLoaded = true;
+}
+
+async function enterSpace() {
     const name = document.getElementById("username").value.trim();
 
     if (!name) {
@@ -525,10 +558,23 @@ function enterSpace() {
     }
 
     visitorName = name;
-    document.getElementById("personalGreeting").textContent =
-        "Рада бачити тебе тут, " + visitorName + " ♡";
 
-    showScreen("homeScreen");
+    try {
+        if (!questionnaireLoaded) {
+            await loadQuestionnaire();
+        }
+
+        document.getElementById("personalGreeting").textContent =
+            "Рада бачити тебе тут, " + visitorName + " ♡";
+
+        showScreen("homeScreen");
+
+    } catch (error) {
+        console.error(error);
+        alert(
+            "Не вдалося завантажити анкету. Спробуй оновити сторінку трохи пізніше."
+        );
+    }
 }
 
 function goHome() {
@@ -540,9 +586,14 @@ function startSection(index) {
 
     const section = sections[index];
 
-    document.getElementById("introTitle").textContent = section.title;
-    document.getElementById("introSymbol").textContent = section.symbol;
-    document.getElementById("introDescription").textContent = section.description;
+    document.getElementById("introTitle").textContent =
+        section.title;
+
+    document.getElementById("introSymbol").textContent =
+        section.symbol;
+
+    document.getElementById("introDescription").textContent =
+        section.description;
 
     showScreen("sectionIntroScreen");
 }
@@ -556,7 +607,9 @@ function showQuestion() {
     const section = sections[currentSection];
     const total = section.questions.length;
 
-    document.getElementById("progressSection").textContent = section.title;
+    document.getElementById("progressSection").textContent =
+        section.title;
+
     document.getElementById("progressCount").textContent =
         (currentQuestion + 1) + " / " + total;
 
@@ -567,7 +620,7 @@ function showQuestion() {
         "ПИТАННЯ " + (currentQuestion + 1);
 
     document.getElementById("questionText").textContent =
-        section.questions[currentQuestion];
+        section.questions[currentQuestion].text;
 
     document.getElementById("answerInput").value =
         answers[currentSection][currentQuestion];
@@ -580,7 +633,10 @@ function saveCurrentAnswer() {
         document.getElementById("answerInput").value;
 
     try {
-        localStorage.setItem("starlittleAnswers", JSON.stringify(answers));
+        localStorage.setItem(
+            "starlittleAnswers",
+            JSON.stringify(answers)
+        );
     } catch (e) {}
 }
 
@@ -592,13 +648,18 @@ function nextQuestion() {
         return;
     }
 
-    if (currentQuestion < sections[currentSection].questions.length - 1) {
+    if (
+        currentQuestion <
+        sections[currentSection].questions.length - 1
+    ) {
         currentQuestion++;
         showQuestion();
+
     } else {
         if (currentSection < sections.length - 1) {
             currentSection++;
             startSection(currentSection);
+
         } else {
             showScreen("finalScreen");
         }
@@ -617,15 +678,64 @@ function previousQuestion() {
 }
 
 function saveFinalMessage() {
-    finalMessage = document.getElementById("finalMessage").value;
+    finalMessage =
+        document.getElementById("finalMessage").value;
 
     try {
-        localStorage.setItem("starlittleFinalMessage", finalMessage);
+        localStorage.setItem(
+            "starlittleFinalMessage",
+            finalMessage
+        );
     } catch (e) {}
 }
 
-function finishQuestionnaire() {
+async function finishQuestionnaire() {
     saveFinalMessage();
+
+    // Перевіряємо, чи заповнені всі запитання
+    for (let i = 0; i < sections.length; i++) {
+        for (let j = 0; j < sections[i].questions.length; j++) {
+            if (!answers[i][j].trim()) {
+                alert(
+                    "Здається, залишилося незаповнене питання ♡"
+                );
+                currentSection = i;
+                currentQuestion = j;
+                showQuestion();
+                return;
+            }
+        }
+    }
+
+    const allAnswers = [];
+
+    sections.forEach((section, i) => {
+        section.questions.forEach((question, j) => {
+            allAnswers.push({
+                question_id: question.id,
+                answer_text: answers[i][j]
+            });
+        });
+    });
+
+    const { data, error } = await db.rpc("submit_response", {
+        p_version_id: questionnaireVersionId,
+        p_respondent_name: visitorName,
+        p_answers: allAnswers,
+        p_final_message: finalMessage
+    });
+
+    if (error) {
+        console.error(error);
+        alert(
+            "Не вдалося надіслати відповіді. Перевір підключення до інтернету та спробуй ще раз."
+        );
+        return;
+    }
+
+    // Видаляємо локальну чернетку після успішного надсилання
+    localStorage.removeItem("starlittleAnswers");
+    localStorage.removeItem("starlittleFinalMessage");
 
     alert("Дякую за твої відповіді! ♡");
     showScreen("thanksScreen");
