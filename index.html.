@@ -1,1 +1,250 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Starlittle space</title>
 
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 50% 0%, #233d70 0%, transparent 55%),
+        linear-gradient(145deg, #080f27, #101d3c 55%, #080d20);
+    color: #f1efff;
+    font-family: Georgia, serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(1px 1px at 10% 20%, white 99%, transparent),
+        radial-gradient(1px 1px at 80% 30%, white 99%, transparent),
+        radial-gradient(2px 2px at 30% 70%, #c5d5ff 99%, transparent),
+        radial-gradient(1px 1px at 65% 85%, white 99%, transparent),
+        radial-gradient(1px 1px at 90% 75%, white 99%, transparent),
+        radial-gradient(2px 2px at 50% 15%, #d7dfff 99%, transparent);
+    background-size: 250px 250px;
+    animation: twinkle 5s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.35; }
+    to { opacity: 0.9; }
+}
+
+.container {
+    position: relative;
+    width: min(90%, 520px);
+    padding: 55px 35px;
+    text-align: center;
+    border: 1px solid rgba(190, 205, 255, 0.2);
+    border-radius: 4px;
+    background: linear-gradient(
+        145deg,
+        rgba(48, 68, 112, 0.35),
+        rgba(8, 16, 39, 0.65)
+    );
+    box-shadow: 0 20px 80px rgba(0,0,0,0.3);
+    backdrop-filter: blur(12px);
+}
+
+.moon {
+    font-size: 34px;
+    margin-bottom: 20px;
+    color: #e1ddff;
+}
+
+h1 {
+    font-size: clamp(36px, 8vw, 49px);
+    font-weight: normal;
+    letter-spacing: 2px;
+    margin: 0 0 12px;
+}
+
+.subtitle {
+    color: #b9c5e4;
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+}
+
+.divider {
+    width: 55px;
+    height: 1px;
+    background: #a9b8dc;
+    margin: 30px auto;
+    opacity: 0.7;
+}
+
+.intro {
+    color: #d1d8ed;
+    line-height: 1.9;
+    font-size: 15px;
+    margin-bottom: 35px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    color: #c6d1ed;
+    margin-bottom: 14px;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid rgba(190,205,255,0.35);
+    background: rgba(5,12,30,0.5);
+    color: white;
+    font-family: inherit;
+    font-size: 16px;
+    text-align: center;
+    outline: none;
+    border-radius: 2px;
+}
+
+input:focus {
+    border-color: #c5d5ff;
+}
+
+button {
+    margin-top: 22px;
+    padding: 14px 35px;
+    border: 1px solid #aab9df;
+    background: rgba(160,180,225,0.12);
+    color: #f0efff;
+    font-family: inherit;
+    font-size: 15px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: rgba(160,180,225,0.28);
+}
+
+.footer {
+    margin-top: 45px;
+    color: #8292b7;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.hidden {
+    display: none;
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 45px 24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<main class="container">
+
+    <section id="welcome">
+
+        <div class="moon">☾</div>
+
+        <h1>Starlittle space</h1>
+
+        <div class="subtitle">a little space among the stars</div>
+
+        <div class="divider"></div>
+
+        <p class="intro">
+            У кожного з нас є свій маленький всесвіт.
+            Іноді достатньо кількох запитань,
+            щоб відкрити в ньому щось нове.
+            <br><br>
+            Запрошую тебе провести тут трохи часу,
+            поділитися думками та, можливо,
+            дізнатися щось одне про одного.
+        </p>
+
+        <label for="username">
+            Як до тебе звертатися?
+        </label>
+
+        <input
+            type="text"
+            id="username"
+            placeholder="Твоє ім'я або нікнейм"
+            maxlength="40"
+        >
+
+        <button onclick="enterSpace()">
+            Увійти до простору ✧
+        </button>
+
+    </section>
+
+    <section id="next" class="hidden">
+
+        <div class="moon">✧</div>
+
+        <h1 id="greeting"></h1>
+
+        <div class="divider"></div>
+
+        <p class="intro">
+            Рада бачити тебе тут.
+            <br>
+            Попереду маленька подорож
+            крізь три розділи.
+            <br><br>
+            Скоро ми продовжимо...
+        </p>
+
+        <div class="footer">
+            MADE WITH A LITTLE STARDUST
+        </div>
+
+    </section>
+
+    <div class="footer" id="footer">
+        MADE WITH A LITTLE STARDUST
+    </div>
+
+</main>
+
+<script>
+function enterSpace() {
+    const name = document.getElementById("username").value.trim();
+
+    if (!name) {
+        alert("Будь ласка, введи своє ім'я або нікнейм.");
+        return;
+    }
+
+    document.getElementById("welcome").classList.add("hidden");
+    document.getElementById("footer").classList.add("hidden");
+    document.getElementById("next").classList.remove("hidden");
+
+    document.getElementById("greeting").textContent =
+        "Привіт, " + name + "!";
+}
+</script>
+
+</body>
+</html>
