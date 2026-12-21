@@ -318,6 +318,12 @@ button:disabled {
         placeholder="Твоє ім'я або псевдонім">
 
     <button onclick="enterSpace()">Увійти у простір</button>
+
+<button onclick="openAdminLogin()"
+    style="background: transparent; border: none; opacity: 0.45; font-size: 11px; margin-top: 25px;">
+    admin access
+</button>
+
 </section>
 
 
@@ -788,7 +794,7 @@ async function adminLogout() {
 </script>
 
     <!-- ADMIN LOGIN -->
-<div id="adminLoginScreen" style="display:none; min-height:100vh; padding:30px 20px; text-align:center;">
+<section id="adminLoginScreen" class="screen">
 
     <h2>Вхід для власниці ♡</h2>
 
@@ -819,7 +825,8 @@ async function adminLogout() {
 </div>
 
 <!-- ADMIN DASHBOARD -->
-<div id="adminDashboard" style="display:none; min-height:100vh; padding:30px 20px;">
+
+    <section id="adminDashboard" class="screen">
 
     <h2>Мій простір ✧</h2>
 
