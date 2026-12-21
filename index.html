@@ -8,9 +8,7 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500&display=swap');
 
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
@@ -21,7 +19,6 @@ body {
         radial-gradient(ellipse at 20% 20%, #263c68 0%, transparent 45%),
         radial-gradient(ellipse at 80% 80%, #252447 0%, transparent 45%),
         linear-gradient(135deg, #080f25, #101a36 55%, #17152e);
-    overflow-x: hidden;
 }
 
 .stars {
@@ -36,8 +33,7 @@ body {
         radial-gradient(2px 2px at 80% 60%, white 99%, transparent),
         radial-gradient(1px 1px at 90% 15%, white 99%, transparent),
         radial-gradient(1px 1px at 45% 45%, white 99%, transparent),
-        radial-gradient(2px 2px at 15% 85%, white 99%, transparent),
-        radial-gradient(1px 1px at 70% 90%, white 99%, transparent);
+        radial-gradient(2px 2px at 15% 85%, white 99%, transparent);
     background-size: 350px 350px;
     animation: twinkle 5s ease-in-out infinite alternate;
 }
@@ -50,30 +46,18 @@ body {
 .container {
     position: relative;
     z-index: 1;
-    width: min(900px, 90%);
+    width: min(760px, 90%);
     margin: auto;
-    padding: 65px 0;
+    padding: 55px 0;
     text-align: center;
 }
 
-.screen {
-    display: none;
-    animation: appear .8s ease;
-}
-
-.screen.active {
-    display: block;
-}
+.screen { display: none; animation: appear .6s ease; }
+.screen.active { display: block; }
 
 @keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(12px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 .moon {
@@ -106,92 +90,94 @@ h1 {
     width: 65px;
     height: 1px;
     background: #aaa5c9;
-    margin: 35px auto;
+    margin: 30px auto;
     opacity: .7;
 }
 
 .intro {
     max-width: 570px;
-    margin: 0 auto 35px;
+    margin: 0 auto 30px;
     color: #d0cde0;
     font-family: 'Cormorant Garamond', serif;
     font-size: 23px;
     line-height: 1.7;
 }
 
-input {
+.description {
+    max-width: 550px;
+    margin: 15px auto 30px;
+    color: #c1bfd4;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+input, textarea {
     display: block;
-    width: min(330px, 90%);
+    width: min(430px, 100%);
     margin: 25px auto;
-    padding: 14px 18px;
+    padding: 15px 18px;
     border: 1px solid #777895;
     border-radius: 3px;
     background: rgba(255,255,255,.06);
     color: white;
     font-family: 'Montserrat', sans-serif;
     font-size: 14px;
-    text-align: center;
     outline: none;
 }
 
-input::placeholder {
+textarea {
+    min-height: 150px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+input::placeholder, textarea::placeholder {
     color: #aaa9c1;
 }
 
-input:focus {
+input:focus, textarea:focus {
     border-color: #d2c9ed;
 }
 
 button {
     cursor: pointer;
-    padding: 13px 30px;
+    padding: 13px 28px;
     border: 1px solid #aaa5c9;
     border-radius: 3px;
     background: rgba(190,183,222,.12);
     color: #f4f0ff;
     font-family: 'Montserrat', sans-serif;
     font-size: 11px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
+    letter-spacing: 1.5px;
     transition: .3s;
+    margin: 6px;
 }
 
 button:hover {
     background: rgba(190,183,222,.25);
     border-color: white;
-    box-shadow: 0 0 20px rgba(190,183,222,.15);
 }
 
-.welcome {
-    color: #c9c5df;
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 25px;
-    margin-bottom: 12px;
-}
-
-.description {
-    max-width: 550px;
-    margin: 15px auto 35px;
-    color: #c1bfd4;
-    font-size: 13px;
-    line-height: 1.9;
+button:disabled {
+    opacity: .3;
+    cursor: not-allowed;
 }
 
 .cards {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-    margin-top: 45px;
+    gap: 15px;
+    margin-top: 35px;
 }
 
 .card {
-    min-height: 190px;
-    padding: 30px 15px;
+    min-height: 180px;
+    padding: 28px 12px;
     border: 1px solid rgba(190,183,222,.3);
     background: rgba(255,255,255,.045);
     border-radius: 4px;
     cursor: pointer;
-    transition: .35s;
+    transition: .3s;
 }
 
 .card:hover {
@@ -203,69 +189,104 @@ button:hover {
 .card-symbol {
     font-size: 27px;
     color: #d1c9e8;
-    margin-bottom: 20px;
+    margin-bottom: 17px;
 }
 
 .card h3 {
-    font-size: 24px;
+    font-size: 23px;
     line-height: 1.2;
     margin: 0;
-    color: #eeeaf8;
 }
 
 .card p {
     color: #aaa9c1;
     font-size: 11px;
     line-height: 1.6;
-    margin-top: 14px;
+    margin-top: 12px;
 }
 
 .section-title {
     font-size: clamp(35px, 7vw, 52px);
-    margin: 15px 0;
+    margin: 10px 0;
 }
 
 .section-text {
     max-width: 520px;
-    margin: 25px auto 35px;
+    margin: 20px auto 30px;
     color: #cbc8dc;
     font-family: 'Cormorant Garamond', serif;
     font-size: 22px;
     line-height: 1.7;
 }
 
+.progress-area {
+    width: min(430px, 100%);
+    margin: 25px auto 35px;
+}
+
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    color: #aaa9c1;
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.progress-track {
+    height: 3px;
+    background: rgba(255,255,255,.12);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0;
+    background: #c7bddf;
+    transition: width .3s;
+}
+
+.question-number {
+    color: #aaa5c9;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.question-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(27px, 5vw, 38px);
+    line-height: 1.35;
+    margin: 0 auto 25px;
+    max-width: 600px;
+}
+
+.navigation {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
 .back-button {
-    margin-top: 25px;
     background: transparent;
     border-color: rgba(190,183,222,.35);
     color: #c4c0d8;
 }
 
 .footer {
-    margin-top: 65px;
+    margin-top: 60px;
     color: #777895;
     font-size: 9px;
     letter-spacing: 3px;
 }
 
 @media (max-width: 650px) {
-    .container {
-        padding: 45px 0;
-    }
-
-    .cards {
-        grid-template-columns: 1fr;
-        max-width: 370px;
-        margin: 35px auto;
-    }
-
-    .card {
-        min-height: 145px;
-    }
-
-    .footer {
-        margin-top: 45px;
-    }
+    .container { padding: 40px 0; }
+    .cards { grid-template-columns: 1fr; }
+    .card { min-height: 130px; }
+    .footer { margin-top: 40px; }
 }
 </style>
 </head>
@@ -276,180 +297,337 @@ button:hover {
 
 <main class="container">
 
-    <!-- ВСТУПНА СТОРІНКА -->
-    <section id="welcomeScreen" class="screen active">
+<section id="welcomeScreen" class="screen active">
+    <div class="moon">☾</div>
+    <h1>Starlittle space</h1>
+    <div class="subtitle">a little space among the stars</div>
+    <div class="divider"></div>
 
-        <div class="moon">☾</div>
+    <p class="intro">
+        У кожного з нас є свій маленький всесвіт.
+        Тут ми можемо трохи краще пізнати одне одного,
+        поділитися думками та залишити щось особливе.
+    </p>
 
-        <h1>Starlittle space</h1>
+    <p class="description">
+        Це маленький особистий простір, створений із теплом.
+        Влаштовуйся зручніше — попереду невелика подорож.
+    </p>
 
-        <div class="subtitle">a little space among the stars</div>
+    <input id="username" type="text" maxlength="40"
+        placeholder="Твоє ім'я або псевдонім">
 
-        <div class="divider"></div>
-
-        <p class="intro">
-            У кожного з нас є свій маленький всесвіт.
-            Тут ми можемо трохи краще пізнати одне одного,
-            поділитися думками та залишити щось особливе.
-        </p>
-
-        <p class="description">
-            Це маленький особистий простір, створений із теплом.
-            Влаштовуйся зручніше — попереду невелика подорож.
-        </p>
-
-        <input
-            type="text"
-            id="username"
-            placeholder="Твоє ім'я або псевдонім"
-            maxlength="40"
-        >
-
-        <button onclick="enterSpace()">Увійти у простір</button>
-
-    </section>
+    <button onclick="enterSpace()">Увійти у простір</button>
+</section>
 
 
-    <!-- ГОЛОВНА СТОРІНКА -->
-    <section id="homeScreen" class="screen">
+<section id="homeScreen" class="screen">
+    <div class="moon">✧</div>
+    <p class="intro" id="personalGreeting"></p>
+    <h2 class="section-title">Твій маленький всесвіт</h2>
+    <div class="divider"></div>
 
-        <div class="moon">✧</div>
+    <p class="description">
+        Попереду три маленькі розділи.
+        Кожен із них — ще одна можливість
+        поділитися частинкою себе.
+    </p>
 
-        <p class="welcome" id="personalGreeting">Рада бачити тебе тут.</p>
-
-        <h2 class="section-title">Твій маленький всесвіт</h2>
-
-        <div class="divider"></div>
-
-        <p class="description">
-            Попереду три маленькі розділи.
-            Кожен із них — ще одна можливість
-            поділитися частинкою себе.
-        </p>
-
-        <div class="cards">
-
-            <div class="card" onclick="openSection(0)">
-                <div class="card-symbol">✧</div>
-                <h3>Легкі базові питання</h3>
-                <p>Трохи простих речей для початку знайомства.</p>
-            </div>
-
-            <div class="card" onclick="openSection(1)">
-                <div class="card-symbol">☾</div>
-                <h3>Питання про тебе</h3>
-                <p>Твої думки, почуття та маленькі секрети.</p>
-            </div>
-
-            <div class="card" onclick="openSection(2)">
-                <div class="card-symbol">♡</div>
-                <h3>Питання про мене</h3>
-                <p>Трохи цікавого про те, як ти бачиш мене.</p>
-            </div>
-
+    <div class="cards">
+        <div class="card" onclick="startSection(0)">
+            <div class="card-symbol">✧</div>
+            <h3>Легкі базові питання</h3>
+            <p>Маленькі деталі повсякденного життя.</p>
         </div>
 
-    </section>
+        <div class="card" onclick="startSection(1)">
+            <div class="card-symbol">☾</div>
+            <h3>Питання про тебе</h3>
+            <p>Твої думки, мрії та спогади.</p>
+        </div>
+
+        <div class="card" onclick="startSection(2)">
+            <div class="card-symbol">♡</div>
+            <h3>Питання про мене</h3>
+            <p>Трохи цікавого про те, як ти бачиш мене.</p>
+        </div>
+    </div>
+</section>
 
 
-    <!-- СТОРІНКИ РОЗДІЛІВ -->
-    <section id="sectionScreen" class="screen">
-
-        <div class="moon" id="sectionSymbol">✧</div>
-
-        <h2 class="section-title" id="sectionTitle"></h2>
-
-        <div class="divider"></div>
-
-        <p class="section-text" id="sectionDescription"></p>
-
-        <p class="description">
-            Ми ще готуємо цей розділ.
-            Зовсім скоро тут з'являться питання.
-        </p>
-
-        <button onclick="goHome()">Повернутися до розділів</button>
-
-        <br>
-
-        <button class="back-button" onclick="goWelcome()">
-            На початок
-        </button>
-
-    </section>
+<section id="sectionIntroScreen" class="screen">
+    <div class="moon" id="introSymbol"></div>
+    <h2 class="section-title" id="introTitle"></h2>
+    <div class="divider"></div>
+    <p class="section-text" id="introDescription"></p>
+    <button onclick="beginQuestions()">Почати розділ</button>
+    <br>
+    <button class="back-button" onclick="goHome()">Повернутися до розділів</button>
+</section>
 
 
-    <footer class="footer">
-        MADE WITH A LITTLE STARDUST
-    </footer>
+<section id="questionScreen" class="screen">
+    <div class="moon">✧</div>
+
+    <div class="progress-area">
+        <div class="progress-label">
+            <span id="progressSection"></span>
+            <span id="progressCount"></span>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </div>
+
+    <div class="question-number" id="questionNumber"></div>
+    <h2 class="question-text" id="questionText"></h2>
+
+    <textarea id="answerInput"
+        placeholder="Твоя відповідь..."
+        oninput="saveCurrentAnswer()"></textarea>
+
+    <div class="navigation">
+        <button class="back-button" onclick="previousQuestion()">Назад</button>
+        <button onclick="nextQuestion()">Далі →</button>
+    </div>
+</section>
+
+
+<section id="finalScreen" class="screen">
+    <div class="moon">♡</div>
+    <h2 class="section-title">Перш ніж ти підеш…</h2>
+    <div class="divider"></div>
+
+    <p class="section-text">
+        Чи є щось, що ти хотів(-ла) б додати?
+        Можливо, побажання, думка або повідомлення для мене?
+    </p>
+
+    <textarea id="finalMessage"
+        placeholder="Тут можна залишити все, що хочеться сказати..."
+        oninput="saveFinalMessage()"></textarea>
+
+    <button onclick="finishQuestionnaire()">Завершити подорож</button>
+</section>
+
+
+<section id="thanksScreen" class="screen">
+    <div class="moon">☾</div>
+    <h1>Дякую!</h1>
+    <div class="divider"></div>
+
+    <p class="intro">
+        Дякую, що дозволив(-ла) мені зазирнути
+        у твій маленький всесвіт.
+    </p>
+
+    <p class="description">
+        Деякі речі стають особливими просто тому,
+        що ми ними ділимося. ♡
+    </p>
+
+    <p class="description">
+        Твоя подорож завершена.
+    </p>
+</section>
+
+
+<footer class="footer">MADE WITH A LITTLE STARDUST</footer>
 
 </main>
 
 
 <script>
 
-let visitorName = "";
-
 const sections = [
-    {
-        title: "Легкі базові питання",
-        symbol: "✧",
-        description: "Почнемо з чогось простого. Маленькі деталі, звички та вподобання, з яких складається повсякденне життя."
-    },
-    {
-        title: "Питання про тебе",
-        symbol: "☾",
-        description: "Тут можна трохи заглибитися у власний світ. У твої думки, мрії, спогади та речі, які роблять тебе тобою."
-    },
-    {
-        title: "Питання про мене",
-        symbol: "♡",
-        description: "А тепер трохи про мене. Мені цікаво дізнатися, як ти мене бачиш, що пам'ятаєш і що хотів би запитати."
-    }
+{
+    title: "Легкі базові питання",
+    symbol: "✧",
+    description: "Почнемо з чогось простого. Маленькі деталі, звички та вподобання, з яких складається повсякденне життя.",
+    questions: [
+        "Як ти любиш, щоб до тебе зверталися?",
+        "Коли ти почуваєшся найбільш щасливим(-ою)?",
+        "Ти більше жайворонок чи сова?",
+        "Яка твоя улюблена пора року і чому?",
+        "Який жанр музики ти слухаєш найчастіше?",
+        "Яка твоя улюблена страва?",
+        "Ти більше любиш спонтанність чи планування?",
+        "Як виглядає твій ідеальний вихідний?",
+        "Яка маленька річ завжди покращує тобі настрій?",
+        "Якби ти міг(-могла) зараз опинитися будь-де у світі, куди б вирушив(-ла)?"
+    ]
+},
+{
+    title: "Питання про тебе",
+    symbol: "☾",
+    description: "Тут можна трохи заглибитися у власний світ. У твої думки, мрії, спогади та речі, які роблять тебе тобою.",
+    questions: [
+        "Якою своєю рисою характеру ти найбільше пишаєшся?",
+        "Що люди найчастіше неправильно розуміють у тобі?",
+        "Що допомагає тобі почуватися в безпеці?",
+        "Який спогад ти хотів(-ла) б пережити ще раз?",
+        "Чого ти найбільше боїшся втратити?",
+        "Що для тебе означає бути по-справжньому близьким із кимось?",
+        "Чи легко тобі говорити про свої почуття?",
+        "Яку мрію ти поки що нікому або майже нікому не розповідав(-ла)?",
+        "Що ти хотів(-ла) б змінити у своєму житті?",
+        "Яку пораду ти дав(-ла) б собі п'ять років тому?",
+        "Що для тебе означає щастя?",
+        "Яким ти бачиш себе через десять років?"
+    ]
+},
+{
+    title: "Питання про мене",
+    symbol: "♡",
+    description: "А тепер трохи про мене. Мені цікаво дізнатися, як ти мене бачиш, що пам'ятаєш і що хотів(-ла) б запитати.",
+    questions: [
+        "Яке твоє перше враження про мене?",
+        "Що ти подумав(-ла), коли ми вперше познайомилися?",
+        "Які три слова найкраще мене описують?",
+        "Яка моя риса характеру тобі найбільше подобається?",
+        "Чи є щось у мені, що тебе дивує?",
+        "Який спогад зі мною тобі найбільше запам'ятався?",
+        "Яка пісня асоціюється в тебе зі мною?",
+        "Якби ти мав(-ла) описати мене людині, яка ніколи мене не бачила, що б ти сказав(-ла)?",
+        "Чого, на твою думку, мені варто навчитися?",
+        "Що б ти хотів(-ла) мені побажати?",
+        "Чи є щось, що ти давно хотів(-ла) мені сказати, але не було нагоди?",
+        "Чи є питання, яке ти хотів(-ла) б поставити мені?"
+    ]
+}
 ];
 
-function showScreen(screenId) {
+let visitorName = "";
+let currentSection = 0;
+let currentQuestion = 0;
+
+let answers = sections.map(section =>
+    section.questions.map(() => "")
+);
+
+let finalMessage = "";
+
+function showScreen(id) {
     document.querySelectorAll(".screen").forEach(screen => {
         screen.classList.remove("active");
     });
-
-    document.getElementById(screenId).classList.add("active");
+    document.getElementById(id).classList.add("active");
+    window.scrollTo(0, 0);
 }
 
 function enterSpace() {
-    const input = document.getElementById("username");
-    const name = input.value.trim();
+    const name = document.getElementById("username").value.trim();
 
     if (!name) {
         alert("Спочатку напиши своє ім'я або псевдонім ♡");
-        input.focus();
         return;
     }
 
     visitorName = name;
-
     document.getElementById("personalGreeting").textContent =
         "Рада бачити тебе тут, " + visitorName + " ♡";
 
     showScreen("homeScreen");
 }
 
-function openSection(index) {
-    const section = sections[index];
-
-    document.getElementById("sectionTitle").textContent = section.title;
-    document.getElementById("sectionSymbol").textContent = section.symbol;
-    document.getElementById("sectionDescription").textContent = section.description;
-
-    showScreen("sectionScreen");
-}
-
 function goHome() {
     showScreen("homeScreen");
 }
 
-function goWelcome() {
-    showScreen("welcomeScreen");
+function startSection(index) {
+    currentSection = index;
+
+    const section = sections[index];
+
+    document.getElementById("introTitle").textContent = section.title;
+    document.getElementById("introSymbol").textContent = section.symbol;
+    document.getElementById("introDescription").textContent = section.description;
+
+    showScreen("sectionIntroScreen");
+}
+
+function beginQuestions() {
+    currentQuestion = 0;
+    showQuestion();
+}
+
+function showQuestion() {
+    const section = sections[currentSection];
+    const total = section.questions.length;
+
+    document.getElementById("progressSection").textContent = section.title;
+    document.getElementById("progressCount").textContent =
+        (currentQuestion + 1) + " / " + total;
+
+    document.getElementById("progressFill").style.width =
+        ((currentQuestion + 1) / total * 100) + "%";
+
+    document.getElementById("questionNumber").textContent =
+        "ПИТАННЯ " + (currentQuestion + 1);
+
+    document.getElementById("questionText").textContent =
+        section.questions[currentQuestion];
+
+    document.getElementById("answerInput").value =
+        answers[currentSection][currentQuestion];
+
+    showScreen("questionScreen");
+}
+
+function saveCurrentAnswer() {
+    answers[currentSection][currentQuestion] =
+        document.getElementById("answerInput").value;
+
+    try {
+        localStorage.setItem("starlittleAnswers", JSON.stringify(answers));
+    } catch (e) {}
+}
+
+function nextQuestion() {
+    saveCurrentAnswer();
+
+    if (!answers[currentSection][currentQuestion].trim()) {
+        alert("Будь ласка, напиши відповідь перед продовженням ♡");
+        return;
+    }
+
+    if (currentQuestion < sections[currentSection].questions.length - 1) {
+        currentQuestion++;
+        showQuestion();
+    } else {
+        if (currentSection < sections.length - 1) {
+            currentSection++;
+            startSection(currentSection);
+        } else {
+            showScreen("finalScreen");
+        }
+    }
+}
+
+function previousQuestion() {
+    saveCurrentAnswer();
+
+    if (currentQuestion > 0) {
+        currentQuestion--;
+        showQuestion();
+    } else {
+        showScreen("sectionIntroScreen");
+    }
+}
+
+function saveFinalMessage() {
+    finalMessage = document.getElementById("finalMessage").value;
+
+    try {
+        localStorage.setItem("starlittleFinalMessage", finalMessage);
+    } catch (e) {}
+}
+
+function finishQuestionnaire() {
+    saveFinalMessage();
+
+    alert("Дякую за твої відповіді! ♡");
+    showScreen("thanksScreen");
 }
 
 </script>
