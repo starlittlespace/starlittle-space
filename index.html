@@ -6,6 +6,8 @@
 <title>Starlittle space</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500&display=swap');
+
 * {
     box-sizing: border-box;
 }
@@ -13,14 +15,12 @@
 body {
     margin: 0;
     min-height: 100vh;
+    color: #f1edf8;
+    font-family: 'Montserrat', sans-serif;
     background:
-        radial-gradient(ellipse at 50% 0%, #233d70 0%, transparent 55%),
-        linear-gradient(145deg, #080f27, #101d3c 55%, #080d20);
-    color: #f1efff;
-    font-family: Georgia, serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+        radial-gradient(ellipse at 20% 20%, #263c68 0%, transparent 45%),
+        radial-gradient(ellipse at 80% 80%, #252447 0%, transparent 45%),
+        linear-gradient(135deg, #080f25, #101a36 55%, #17152e);
     overflow-x: hidden;
 }
 
@@ -28,129 +28,243 @@ body {
     position: fixed;
     inset: 0;
     pointer-events: none;
+    opacity: .65;
     background-image:
         radial-gradient(1px 1px at 10% 20%, white 99%, transparent),
-        radial-gradient(1px 1px at 80% 30%, white 99%, transparent),
-        radial-gradient(2px 2px at 30% 70%, #c5d5ff 99%, transparent),
-        radial-gradient(1px 1px at 65% 85%, white 99%, transparent),
-        radial-gradient(1px 1px at 90% 75%, white 99%, transparent),
-        radial-gradient(2px 2px at 50% 15%, #d7dfff 99%, transparent);
-    background-size: 250px 250px;
+        radial-gradient(2px 2px at 30% 70%, white 99%, transparent),
+        radial-gradient(1px 1px at 60% 30%, white 99%, transparent),
+        radial-gradient(2px 2px at 80% 60%, white 99%, transparent),
+        radial-gradient(1px 1px at 90% 15%, white 99%, transparent),
+        radial-gradient(1px 1px at 45% 45%, white 99%, transparent),
+        radial-gradient(2px 2px at 15% 85%, white 99%, transparent),
+        radial-gradient(1px 1px at 70% 90%, white 99%, transparent);
+    background-size: 350px 350px;
     animation: twinkle 5s ease-in-out infinite alternate;
 }
 
 @keyframes twinkle {
-    from { opacity: 0.35; }
-    to { opacity: 0.9; }
+    from { opacity: .35; }
+    to { opacity: .85; }
 }
 
 .container {
     position: relative;
-    width: min(90%, 520px);
-    padding: 55px 35px;
+    z-index: 1;
+    width: min(900px, 90%);
+    margin: auto;
+    padding: 65px 0;
     text-align: center;
-    border: 1px solid rgba(190, 205, 255, 0.2);
-    border-radius: 4px;
-    background: linear-gradient(
-        145deg,
-        rgba(48, 68, 112, 0.35),
-        rgba(8, 16, 39, 0.65)
-    );
-    box-shadow: 0 20px 80px rgba(0,0,0,0.3);
-    backdrop-filter: blur(12px);
+}
+
+.screen {
+    display: none;
+    animation: appear .8s ease;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .moon {
-    font-size: 34px;
-    margin-bottom: 20px;
-    color: #e1ddff;
+    font-size: 35px;
+    color: #d9d3ec;
+    margin-bottom: 18px;
+    text-shadow: 0 0 25px #b8b4e8;
+}
+
+h1, h2, h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
 }
 
 h1 {
-    font-size: clamp(36px, 8vw, 49px);
-    font-weight: normal;
+    font-size: clamp(48px, 9vw, 76px);
     letter-spacing: 2px;
-    margin: 0 0 12px;
+    margin: 0;
 }
 
 .subtitle {
-    color: #b9c5e4;
-    font-size: 13px;
-    letter-spacing: 4px;
+    font-size: 11px;
+    letter-spacing: 5px;
     text-transform: uppercase;
-    margin-bottom: 40px;
+    color: #b7b5d0;
+    margin-top: 12px;
 }
 
 .divider {
-    width: 55px;
+    width: 65px;
     height: 1px;
-    background: #a9b8dc;
-    margin: 30px auto;
-    opacity: 0.7;
+    background: #aaa5c9;
+    margin: 35px auto;
+    opacity: .7;
 }
 
 .intro {
-    color: #d1d8ed;
-    line-height: 1.9;
-    font-size: 15px;
-    margin-bottom: 35px;
-}
-
-label {
-    display: block;
-    font-size: 14px;
-    color: #c6d1ed;
-    margin-bottom: 14px;
+    max-width: 570px;
+    margin: 0 auto 35px;
+    color: #d0cde0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+    line-height: 1.7;
 }
 
 input {
-    width: 100%;
-    padding: 15px;
-    border: 1px solid rgba(190,205,255,0.35);
-    background: rgba(5,12,30,0.5);
+    display: block;
+    width: min(330px, 90%);
+    margin: 25px auto;
+    padding: 14px 18px;
+    border: 1px solid #777895;
+    border-radius: 3px;
+    background: rgba(255,255,255,.06);
     color: white;
-    font-family: inherit;
-    font-size: 16px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
     text-align: center;
     outline: none;
-    border-radius: 2px;
+}
+
+input::placeholder {
+    color: #aaa9c1;
 }
 
 input:focus {
-    border-color: #c5d5ff;
+    border-color: #d2c9ed;
 }
 
 button {
-    margin-top: 22px;
-    padding: 14px 35px;
-    border: 1px solid #aab9df;
-    background: rgba(160,180,225,0.12);
-    color: #f0efff;
-    font-family: inherit;
-    font-size: 15px;
-    letter-spacing: 1px;
     cursor: pointer;
-    transition: 0.3s;
+    padding: 13px 30px;
+    border: 1px solid #aaa5c9;
+    border-radius: 3px;
+    background: rgba(190,183,222,.12);
+    color: #f4f0ff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: .3s;
 }
 
 button:hover {
-    background: rgba(160,180,225,0.28);
+    background: rgba(190,183,222,.25);
+    border-color: white;
+    box-shadow: 0 0 20px rgba(190,183,222,.15);
+}
+
+.welcome {
+    color: #c9c5df;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.description {
+    max-width: 550px;
+    margin: 15px auto 35px;
+    color: #c1bfd4;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 45px;
+}
+
+.card {
+    min-height: 190px;
+    padding: 30px 15px;
+    border: 1px solid rgba(190,183,222,.3);
+    background: rgba(255,255,255,.045);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: .35s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    background: rgba(190,183,222,.1);
+    border-color: #aaa5c9;
+}
+
+.card-symbol {
+    font-size: 27px;
+    color: #d1c9e8;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    font-size: 24px;
+    line-height: 1.2;
+    margin: 0;
+    color: #eeeaf8;
+}
+
+.card p {
+    color: #aaa9c1;
+    font-size: 11px;
+    line-height: 1.6;
+    margin-top: 14px;
+}
+
+.section-title {
+    font-size: clamp(35px, 7vw, 52px);
+    margin: 15px 0;
+}
+
+.section-text {
+    max-width: 520px;
+    margin: 25px auto 35px;
+    color: #cbc8dc;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    line-height: 1.7;
+}
+
+.back-button {
+    margin-top: 25px;
+    background: transparent;
+    border-color: rgba(190,183,222,.35);
+    color: #c4c0d8;
 }
 
 .footer {
-    margin-top: 45px;
-    color: #8292b7;
-    font-size: 12px;
-    letter-spacing: 1px;
+    margin-top: 65px;
+    color: #777895;
+    font-size: 9px;
+    letter-spacing: 3px;
 }
 
-.hidden {
-    display: none;
-}
-
-@media (max-width: 480px) {
+@media (max-width: 650px) {
     .container {
-        padding: 45px 24px;
+        padding: 45px 0;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+        max-width: 370px;
+        margin: 35px auto;
+    }
+
+    .card {
+        min-height: 145px;
+    }
+
+    .footer {
+        margin-top: 45px;
     }
 }
 </style>
@@ -162,7 +276,8 @@ button:hover {
 
 <main class="container">
 
-    <section id="welcome">
+    <!-- ВСТУПНА СТОРІНКА -->
+    <section id="welcomeScreen" class="screen active">
 
         <div class="moon">☾</div>
 
@@ -174,76 +289,169 @@ button:hover {
 
         <p class="intro">
             У кожного з нас є свій маленький всесвіт.
-            Іноді достатньо кількох запитань,
-            щоб відкрити в ньому щось нове.
-            <br><br>
-            Запрошую тебе провести тут трохи часу,
-            поділитися думками та, можливо,
-            дізнатися щось одне про одного.
+            Тут ми можемо трохи краще пізнати одне одного,
+            поділитися думками та залишити щось особливе.
         </p>
 
-        <label for="username">
-            Як до тебе звертатися?
-        </label>
+        <p class="description">
+            Це маленький особистий простір, створений із теплом.
+            Влаштовуйся зручніше — попереду невелика подорож.
+        </p>
 
         <input
             type="text"
             id="username"
-            placeholder="Твоє ім'я або нікнейм"
+            placeholder="Твоє ім'я або псевдонім"
             maxlength="40"
         >
 
-        <button onclick="enterSpace()">
-            Увійти до простору ✧
-        </button>
+        <button onclick="enterSpace()">Увійти у простір</button>
 
     </section>
 
-    <section id="next" class="hidden">
+
+    <!-- ГОЛОВНА СТОРІНКА -->
+    <section id="homeScreen" class="screen">
 
         <div class="moon">✧</div>
 
-        <h1 id="greeting"></h1>
+        <p class="welcome" id="personalGreeting">Рада бачити тебе тут.</p>
+
+        <h2 class="section-title">Твій маленький всесвіт</h2>
 
         <div class="divider"></div>
 
-        <p class="intro">
-            Рада бачити тебе тут.
-            <br>
-            Попереду маленька подорож
-            крізь три розділи.
-            <br><br>
-            Скоро ми продовжимо...
+        <p class="description">
+            Попереду три маленькі розділи.
+            Кожен із них — ще одна можливість
+            поділитися частинкою себе.
         </p>
 
-        <div class="footer">
-            MADE WITH A LITTLE STARDUST
+        <div class="cards">
+
+            <div class="card" onclick="openSection(0)">
+                <div class="card-symbol">✧</div>
+                <h3>Легкі базові питання</h3>
+                <p>Трохи простих речей для початку знайомства.</p>
+            </div>
+
+            <div class="card" onclick="openSection(1)">
+                <div class="card-symbol">☾</div>
+                <h3>Питання про тебе</h3>
+                <p>Твої думки, почуття та маленькі секрети.</p>
+            </div>
+
+            <div class="card" onclick="openSection(2)">
+                <div class="card-symbol">♡</div>
+                <h3>Питання про мене</h3>
+                <p>Трохи цікавого про те, як ти бачиш мене.</p>
+            </div>
+
         </div>
 
     </section>
 
-    <div class="footer" id="footer">
+
+    <!-- СТОРІНКИ РОЗДІЛІВ -->
+    <section id="sectionScreen" class="screen">
+
+        <div class="moon" id="sectionSymbol">✧</div>
+
+        <h2 class="section-title" id="sectionTitle"></h2>
+
+        <div class="divider"></div>
+
+        <p class="section-text" id="sectionDescription"></p>
+
+        <p class="description">
+            Ми ще готуємо цей розділ.
+            Зовсім скоро тут з'являться питання.
+        </p>
+
+        <button onclick="goHome()">Повернутися до розділів</button>
+
+        <br>
+
+        <button class="back-button" onclick="goWelcome()">
+            На початок
+        </button>
+
+    </section>
+
+
+    <footer class="footer">
         MADE WITH A LITTLE STARDUST
-    </div>
+    </footer>
 
 </main>
 
+
 <script>
+
+let visitorName = "";
+
+const sections = [
+    {
+        title: "Легкі базові питання",
+        symbol: "✧",
+        description: "Почнемо з чогось простого. Маленькі деталі, звички та вподобання, з яких складається повсякденне життя."
+    },
+    {
+        title: "Питання про тебе",
+        symbol: "☾",
+        description: "Тут можна трохи заглибитися у власний світ. У твої думки, мрії, спогади та речі, які роблять тебе тобою."
+    },
+    {
+        title: "Питання про мене",
+        symbol: "♡",
+        description: "А тепер трохи про мене. Мені цікаво дізнатися, як ти мене бачиш, що пам'ятаєш і що хотів би запитати."
+    }
+];
+
+function showScreen(screenId) {
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById(screenId).classList.add("active");
+}
+
 function enterSpace() {
-    const name = document.getElementById("username").value.trim();
+    const input = document.getElementById("username");
+    const name = input.value.trim();
 
     if (!name) {
-        alert("Будь ласка, введи своє ім'я або нікнейм.");
+        alert("Спочатку напиши своє ім'я або псевдонім ♡");
+        input.focus();
         return;
     }
 
-    document.getElementById("welcome").classList.add("hidden");
-    document.getElementById("footer").classList.add("hidden");
-    document.getElementById("next").classList.remove("hidden");
+    visitorName = name;
 
-    document.getElementById("greeting").textContent =
-        "Привіт, " + name + "!";
+    document.getElementById("personalGreeting").textContent =
+        "Рада бачити тебе тут, " + visitorName + " ♡";
+
+    showScreen("homeScreen");
 }
+
+function openSection(index) {
+    const section = sections[index];
+
+    document.getElementById("sectionTitle").textContent = section.title;
+    document.getElementById("sectionSymbol").textContent = section.symbol;
+    document.getElementById("sectionDescription").textContent = section.description;
+
+    showScreen("sectionScreen");
+}
+
+function goHome() {
+    showScreen("homeScreen");
+}
+
+function goWelcome() {
+    showScreen("welcomeScreen");
+}
+
 </script>
 
 </body>
