@@ -317,12 +317,22 @@ button:disabled {
     <input id="username" type="text" maxlength="40"
         placeholder="Твоє ім'я або псевдонім">
 
-    <button onclick="enterSpace()">Увійти у простір</button>
+    <div style="display: flex; flex-direction: column; align-items: center; margin-top: 25px;">
 
-<button onclick="openAdminLogin()"
-    style="background: transparent; border: none; opacity: 0.45; font-size: 11px; margin-top: 25px;">
-    admin access
-</button>
+    <button onclick="enterSpace()">
+        Увійти у простір
+    </button>
+
+    <p style="font-size: 10px; letter-spacing: 3px; margin-top: 22px; opacity: 0.55;">
+        MADE WITH A LITTLE STARDUST
+    </p>
+
+    <button onclick="openAdminLogin()"
+        style="background: transparent; border: none; opacity: 0.4; font-size: 11px; margin-top: 18px;">
+        admin access
+    </button>
+
+</div>
 
 </section>
 
@@ -819,6 +829,12 @@ async function adminLogout() {
     <br><br>
 
     <button onclick="adminLogin()">Увійти</button>
+
+    <br><br>
+
+<button class="back-button" onclick="showScreen('welcomeScreen')">
+    Повернутися
+</button>
 
         <p id="adminLoginError"></p>
 
