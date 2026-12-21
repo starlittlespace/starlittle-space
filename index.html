@@ -572,8 +572,8 @@ async function enterSpace() {
     } catch (error) {
         console.error(error);
         alert(
-            "Не вдалося завантажити анкету. Спробуй оновити сторінку трохи пізніше."
-        );
+    "Помилка: " + (error.message || JSON.stringify(error))
+);
     }
 }
 
