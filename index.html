@@ -741,7 +741,97 @@ async function finishQuestionnaire() {
     showScreen("thanksScreen");
 }
 
+    function openAdminLogin() {
+    showScreen("adminLoginScreen");
+}
+
+async function adminLogin() {
+    const email = document.getElementById("adminEmail").value.trim();
+    const password = document.getElementById("adminPassword").value;
+    const errorBox = document.getElementById("adminLoginError");
+
+    errorBox.textContent = "";
+
+    try {
+        const { error } = await db.auth.signInWithPassword({
+            email: email,
+            password: password
+        });
+
+        if (error) throw error;
+
+        const { data, error: adminError } = await db.rpc(
+            "is_current_user_admin"
+        );
+
+        if (adminError) throw adminError;
+
+        if (data !== true) {
+            await db.auth.signOut();
+            throw new Error("У тебе немає прав адміністратора.");
+        }
+
+        showScreen("adminDashboard");
+        await loadAdminDashboard();
+
+    } catch (error) {
+        console.error(error);
+        errorBox.textContent = "Не вдалося увійти: " + error.message;
+    }
+}
+
+async function adminLogout() {
+    await db.auth.signOut();
+    showScreen("welcomeScreen");
+}
+
 </script>
+
+    <!-- ADMIN LOGIN -->
+<div id="adminLoginScreen" style="display:none; min-height:100vh; padding:30px 20px; text-align:center;">
+
+    <h2>Вхід для власниці ♡</h2>
+
+    <p>Цей простір доступний лише мені.</p>
+
+    <input
+        type="email"
+        id="adminEmail"
+        placeholder="Електронна пошта"
+        autocomplete="username"
+    >
+
+    <br><br>
+
+    <input
+        type="password"
+        id="adminPassword"
+        placeholder="Пароль"
+        autocomplete="current-password"
+    >
+
+    <br><br>
+
+    <button onclick="adminLogin()">Увійти</button>
+
+    <p id="adminLoginError"></p>
+
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div id="adminDashboard" style="display:none; min-height:100vh; padding:30px 20px;">
+
+    <h2>Мій простір ✧</h2>
+
+    <p>Адміністративна панель Starlittle space</p>
+
+    <div id="adminContent">
+        Завантаження...
+    </div>
+
+    <button onclick="adminLogout()">Вийти</button>
+
+</div>
 
 </body>
 </html>
