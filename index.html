@@ -511,6 +511,7 @@ async function loadQuestionnaire() {
         .from("questions")
         .select("*")
         .in("section_id", sectionIds)
+        .eq("is_deleted", false)
         .order("sort_order");
 
     if (questionError) throw questionError;
