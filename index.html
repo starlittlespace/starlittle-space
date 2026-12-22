@@ -1141,6 +1141,23 @@ addButton.onclick = () => addNewQuestion(section.id);
 
 content.appendChild(addButton);
         }
+        // Завантажуємо фінальні тексти для редактора
+const { data: settings, error: settingsError } = await db
+    .from("site_settings")
+    .select("*")
+    .eq("id", 1)
+    .single();
+
+if (settingsError) throw settingsError;
+
+document.getElementById("editFinalTitle").value =
+    settings.final_title;
+
+document.getElementById("editFinalIntro").value =
+    settings.final_intro;
+
+document.getElementById("editFinalPlaceholder").value =
+    settings.final_placeholder;
 
     } catch (error) {
         console.error(error);
@@ -1152,6 +1169,35 @@ content.appendChild(addButton);
 // Повернення до адміністративної панелі
 function backToAdmin() {
     showScreen("adminDashboard");
+}
+    async function saveFinalSettings() {
+    const finalTitle = document.getElementById("editFinalTitle").value.trim();
+    const finalIntro = document.getElementById("editFinalIntro").value.trim();
+    const finalPlaceholder = document.getElementById("editFinalPlaceholder").value.trim();
+
+    if (!finalTitle || !finalIntro || !finalPlaceholder) {
+        alert("Будь ласка, заповни всі три поля.");
+        return;
+    }
+
+    try {
+        const { error } = await db
+            .from("site_settings")
+            .update({
+                final_title: finalTitle,
+                final_intro: finalIntro,
+                final_placeholder: finalPlaceholder
+            })
+            .eq("id", 1);
+
+        if (error) throw error;
+
+        alert("Фінальні тексти успішно збережено! ♡");
+
+    } catch (error) {
+        console.error(error);
+        alert("Не вдалося зберегти: " + error.message);
+    }
 }
     async function moveQuestion(questionId, direction) {
     try {
@@ -1421,6 +1467,31 @@ async function addNewQuestion(sectionId) {
     <div id="questionManagerContent">
         Завантаження...
     </div>
+
+    <div id="finalSettingsEditor" style="margin-top: 40px;">
+
+    <div class="divider"></div>
+
+    <h3>Фінальний екран ✧</h3>
+
+    <p class="description">
+        Тут можна змінити завершення подорожі.
+    </p>
+
+    <label>Заголовок</label>
+    <textarea id="editFinalTitle" style="width:100%; min-height:60px;"></textarea>
+
+    <label>Основний текст</label>
+    <textarea id="editFinalIntro" style="width:100%; min-height:100px;"></textarea>
+
+    <label>Підказка в полі повідомлення</label>
+    <textarea id="editFinalPlaceholder" style="width:100%; min-height:70px;"></textarea>
+
+    <button onclick="saveFinalSettings()">
+        Зберегти фінальні тексти ♡
+    </button>
+
+</div>
 
     <div style="margin-top: 35px;">
     <div class="divider"></div>
