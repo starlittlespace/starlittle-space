@@ -892,6 +892,40 @@ card.appendChild(deleteButton);
         content.appendChild(card);
     });
 }
+    async function deleteResponse(responseId) {
+    const confirmed = confirm(
+        "Ти справді хочеш видалити цю анкету?\n\n" +
+        "Усі відповіді цієї людини також будуть видалені. Цю дію неможливо скасувати."
+    );
+
+    if (!confirmed) return;
+
+    try {
+        // Спочатку видаляємо відповіді
+        const { error: answersError } = await db
+            .from("answers")
+            .delete()
+            .eq("response_id", responseId);
+
+        if (answersError) throw answersError;
+
+        // Потім видаляємо саму анкету
+        const { error: responseError } = await db
+            .from("responses")
+            .delete()
+            .eq("id", responseId);
+
+        if (responseError) throw responseError;
+
+        alert("Анкету успішно видалено! ♡");
+
+        await loadAdminDashboard();
+
+    } catch (error) {
+        console.error(error);
+        alert("Не вдалося видалити анкету: " + error.message);
+    }
+}
 
     async function openResponse(responseId) {
     const details = document.getElementById("responseDetails");
