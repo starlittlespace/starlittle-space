@@ -854,6 +854,126 @@ async function adminLogout() {
     });
 }
 
+    async function openResponse(responseId) {
+    const details = document.getElementById("responseDetails");
+    const content = document.getElementById("adminContent");
+
+    details.style.display = "block";
+    content.style.display = "none";
+
+    document.getElementById("responseAnswers").textContent =
+        "Завантаження відповідей...";
+
+    try {
+        // Завантажуємо інформацію про анкету
+        const { data: response, error: responseError } = await db
+            .from("responses")
+            .select("*")
+            .eq("id", responseId)
+            .single();
+
+        if (responseError) throw responseError;
+
+        // Завантажуємо відповіді
+        const { data: answerRows, error: answersError } = await db
+            .from("answers")
+            .select("question_id, answer_text")
+            .eq("response_id", responseId);
+
+        if (answersError) throw answersError;
+
+        // Завантажуємо запитання
+        const questionIds = answerRows.map(a => a.question_id);
+
+        const { data: questionRows, error: questionsError } = await db
+            .from("questions")
+            .select("id, question_text, section_id, sort_order")
+            .in("id", questionIds);
+
+        if (questionsError) throw questionsError;
+
+        // Завантажуємо розділи
+        const sectionIds = [...new Set(
+            questionRows.map(q => q.section_id)
+        )];
+
+        const { data: sectionRows, error: sectionsError } = await db
+            .from("sections")
+            .select("id, title, sort_order")
+            .in("id", sectionIds)
+            .order("sort_order");
+
+        if (sectionsError) throw sectionsError;
+
+        // Ім'я та дата
+        document.getElementById("responseName").textContent =
+            response.respondent_name;
+
+        document.getElementById("responseDate").textContent =
+            new Date(response.submitted_at).toLocaleString("uk-UA");
+
+        // Відображаємо відповіді
+        const answerContainer =
+            document.getElementById("responseAnswers");
+
+        answerContainer.innerHTML = "";
+
+        sectionRows.forEach(section => {
+            const sectionTitle = document.createElement("h3");
+            sectionTitle.textContent = section.title + " ✧";
+            sectionTitle.style.marginTop = "30px";
+
+            answerContainer.appendChild(sectionTitle);
+
+            const sectionQuestions = questionRows
+                .filter(q => q.section_id === section.id)
+                .sort((a, b) => a.sort_order - b.sort_order);
+
+            sectionQuestions.forEach(question => {
+                const answer = answerRows.find(
+                    a => a.question_id === question.id
+                );
+
+                const questionTitle = document.createElement("p");
+                questionTitle.textContent = question.question_text;
+                questionTitle.style.marginTop = "22px";
+
+                const answerText = document.createElement("p");
+                answerText.textContent = answer
+                    ? answer.answer_text
+                    : "Відповіді немає";
+
+                answerText.style.whiteSpace = "pre-wrap";
+                answerText.style.opacity = "0.8";
+
+                answerContainer.appendChild(questionTitle);
+                answerContainer.appendChild(answerText);
+            });
+        });
+
+        // Фінальне повідомлення
+        document.getElementById("responseFinalMessage").textContent =
+            response.final_message || "Повідомлення не залишено.";
+
+        window.scrollTo(0, 0);
+
+    } catch (error) {
+        console.error(error);
+
+        document.getElementById("responseAnswers").textContent =
+            "Не вдалося завантажити відповіді: " + error.message;
+    }
+}
+
+
+// Повернення до списку анкет
+function backToResponses() {
+    document.getElementById("responseDetails").style.display = "none";
+    document.getElementById("adminContent").style.display = "block";
+
+    window.scrollTo(0, 0);
+}
+
 </script>
 
     <!-- ADMIN LOGIN -->
@@ -904,6 +1024,30 @@ async function adminLogout() {
     <div id="adminContent">
         Завантаження...
     </div>
+
+        <div id="responseDetails" style="display:none; margin-top:30px;">
+
+    <div class="divider"></div>
+
+    <h2 id="responseName"></h2>
+
+    <p id="responseDate" class="description"></p>
+
+    <div class="divider"></div>
+
+    <div id="responseAnswers"></div>
+
+    <div class="divider"></div>
+
+    <h3>Повідомлення для мене ♡</h3>
+
+    <p id="responseFinalMessage" class="section-text"></p>
+
+    <button class="back-button" onclick="backToResponses()">
+        Повернутися до анкет
+    </button>
+
+</div>
 
         <button onclick="adminLogout()">Вийти</button>
 
