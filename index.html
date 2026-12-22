@@ -407,10 +407,14 @@ button:disabled {
 
 <section id="finalScreen" class="screen">
     <div class="moon">♡</div>
-    <h2 class="section-title">Перш ніж ти підеш…</h2>
+
+    <h2 class="section-title" id="finalTitle">
+        Перш ніж ти підеш…
+    </h2>
+
     <div class="divider"></div>
 
-    <p class="section-text">
+    <p class="section-text" id="finalIntro">
         Чи є щось, що ти хотів(-ла) б додати?
         Можливо, побажання, думка або повідомлення для мене?
     </p>
@@ -496,6 +500,23 @@ async function loadQuestionnaire() {
     if (versionError) throw versionError;
 
     questionnaireVersionId = version.id;
+    // Завантажуємо фінальні тексти
+const { data: settings, error: settingsError } = await db
+    .from("site_settings")
+    .select("*")
+    .eq("id", 1)
+    .single();
+
+if (settingsError) throw settingsError;
+
+document.getElementById("finalTitle").textContent =
+    settings.final_title;
+
+document.getElementById("finalIntro").textContent =
+    settings.final_intro;
+
+document.getElementById("finalMessage").placeholder =
+    settings.final_placeholder;
 
     const { data: sectionRows, error: sectionError } = await db
         .from("sections")
