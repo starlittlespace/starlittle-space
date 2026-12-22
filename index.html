@@ -1019,11 +1019,52 @@ async function openQuestionManager() {
             if (questionError) throw questionError;
 
             questionRows.forEach((question, index) => {
-                const item = document.createElement("p");
-                item.textContent = `${index + 1}. ${question.question_text}`;
-                item.style.margin = "15px 0";
-                content.appendChild(item);
-            });
+    const item = document.createElement("div");
+    item.style.margin = "20px 0";
+    item.style.padding = "15px";
+    item.style.border = "1px solid rgba(255,255,255,0.2)";
+    item.style.borderRadius = "12px";
+
+    const number = document.createElement("p");
+    number.textContent = `Запитання ${index + 1}`;
+    item.appendChild(number);
+
+    const input = document.createElement("textarea");
+    input.value = question.question_text;
+    input.style.width = "100%";
+    input.style.minHeight = "70px";
+    input.style.boxSizing = "border-box";
+
+    item.appendChild(input);
+
+    const saveButton = document.createElement("button");
+    saveButton.textContent = "Зберегти зміни ♡";
+
+    saveButton.onclick = async () => {
+        const newText = input.value.trim();
+
+        if (!newText) {
+            alert("Запитання не може бути порожнім.");
+            return;
+        }
+
+        const { error } = await db
+            .from("questions")
+            .update({ question_text: newText })
+            .eq("id", question.id);
+
+        if (error) {
+            alert("Не вдалося зберегти: " + error.message);
+            return;
+        }
+
+        question.question_text = newText;
+        alert("Запитання успішно оновлено! ♡");
+    };
+
+    item.appendChild(saveButton);
+    content.appendChild(item);
+});
         }
 
     } catch (error) {
