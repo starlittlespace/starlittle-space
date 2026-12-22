@@ -1007,9 +1007,40 @@ async function openQuestionManager() {
             content.appendChild(sectionTitle);
 
             const intro = document.createElement("p");
-            intro.textContent = section.intro;
-            intro.className = "description";
-            content.appendChild(intro);
+intro.textContent = section.intro;
+intro.className = "description";
+content.appendChild(intro);
+
+const introInput = document.createElement("textarea");
+introInput.value = section.intro || "";
+introInput.placeholder = "Вступний текст розділу...";
+introInput.style.width = "100%";
+introInput.style.minHeight = "100px";
+introInput.style.boxSizing = "border-box";
+
+content.appendChild(introInput);
+
+const saveIntroButton = document.createElement("button");
+saveIntroButton.textContent = "Зберегти вступ ♡";
+
+saveIntroButton.onclick = async () => {
+    try {
+        const { error } = await db
+            .from("sections")
+            .update({ intro: introInput.value.trim() })
+            .eq("id", section.id);
+
+        if (error) throw error;
+
+        alert("Вступ успішно оновлено! ♡");
+
+    } catch (error) {
+        console.error(error);
+        alert("Не вдалося зберегти: " + error.message);
+    }
+};
+
+content.appendChild(saveIntroButton);
 
             const { data: questionRows, error: questionError } = await db
                 .from("questions")
