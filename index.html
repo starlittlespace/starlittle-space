@@ -550,6 +550,14 @@ document.getElementById("finalMessage").placeholder =
                 text: question.question_text
             }))
     }));
+    // Оновлюємо назви карток головного меню
+sections.forEach((section, index) => {
+    const menuTitle = document.getElementById("menuTitle" + index);
+
+    if (menuTitle) {
+        menuTitle.textContent = section.title;
+    }
+});
 
     if (sections.some(section => section.questions.length === 0)) {
         throw new Error("У деяких розділах немає запитань.");
