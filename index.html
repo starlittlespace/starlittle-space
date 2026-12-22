@@ -876,6 +876,15 @@ async function adminLogout() {
         button.textContent = "Переглянути відповіді";
         button.onclick = () => openResponse(response.id);
 
+        const deleteButton = document.createElement("button");
+deleteButton.textContent = "Видалити анкету";
+deleteButton.style.background = "rgba(180, 60, 80, 0.25)";
+deleteButton.style.marginLeft = "10px";
+
+deleteButton.onclick = () => deleteResponse(response.id);
+
+card.appendChild(deleteButton);
+
         card.appendChild(name);
         card.appendChild(date);
         card.appendChild(button);
