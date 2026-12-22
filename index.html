@@ -1026,6 +1026,45 @@ async function openQuestionManager() {
             const sectionTitle = document.createElement("h3");
             sectionTitle.textContent = section.title + " ✧";
             content.appendChild(sectionTitle);
+            // Редагування назви розділу
+const titleInput = document.createElement("textarea");
+titleInput.value = section.title;
+titleInput.style.width = "100%";
+titleInput.style.minHeight = "50px";
+titleInput.style.boxSizing = "border-box";
+titleInput.placeholder = "Назва розділу...";
+
+content.appendChild(titleInput);
+
+const saveTitleButton = document.createElement("button");
+saveTitleButton.textContent = "Зберегти назву ♡";
+
+saveTitleButton.onclick = async () => {
+    const newTitle = titleInput.value.trim();
+
+    if (!newTitle) {
+        alert("Назва розділу не може бути порожньою.");
+        return;
+    }
+
+    try {
+        const { error } = await db
+            .from("sections")
+            .update({ title: newTitle })
+            .eq("id", section.id);
+
+        if (error) throw error;
+
+        alert("Назву розділу оновлено! ♡");
+        await openQuestionManager();
+
+    } catch (error) {
+        console.error(error);
+        alert("Не вдалося зберегти назву: " + error.message);
+    }
+};
+
+content.appendChild(saveTitleButton);
 
             const intro = document.createElement("p");
 intro.textContent = section.intro;
