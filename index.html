@@ -974,6 +974,70 @@ function backToResponses() {
     window.scrollTo(0, 0);
 }
 
+    // Відкриття редактора анкети
+async function openQuestionManager() {
+    showScreen("questionManagerScreen");
+
+    const content = document.getElementById("questionManagerContent");
+    content.textContent = "Завантаження запитань...";
+
+    try {
+        const { data: version, error: versionError } = await db
+            .from("questionnaire_versions")
+            .select("id")
+            .eq("is_active", true)
+            .single();
+
+        if (versionError) throw versionError;
+
+        const { data: sectionRows, error: sectionError } = await db
+            .from("sections")
+            .select("*")
+            .eq("version_id", version.id)
+            .order("sort_order");
+
+        if (sectionError) throw sectionError;
+
+        content.innerHTML = "";
+
+        for (const section of sectionRows) {
+            const sectionTitle = document.createElement("h3");
+            sectionTitle.textContent = section.title + " ✧";
+            content.appendChild(sectionTitle);
+
+            const intro = document.createElement("p");
+            intro.textContent = section.intro;
+            intro.className = "description";
+            content.appendChild(intro);
+
+            const { data: questionRows, error: questionError } = await db
+                .from("questions")
+                .select("*")
+                .eq("section_id", section.id)
+                .order("sort_order");
+
+            if (questionError) throw questionError;
+
+            questionRows.forEach((question, index) => {
+                const item = document.createElement("p");
+                item.textContent = `${index + 1}. ${question.question_text}`;
+                item.style.margin = "15px 0";
+                content.appendChild(item);
+            });
+        }
+
+    } catch (error) {
+        console.error(error);
+        content.textContent =
+            "Не вдалося завантажити запитання: " + error.message;
+    }
+}
+
+// Повернення до адміністративної панелі
+function backToAdmin() {
+    showScreen("adminDashboard");
+}
+
 </script>
 
     <!-- ADMIN LOGIN -->
