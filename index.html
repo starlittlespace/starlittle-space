@@ -797,6 +797,63 @@ async function adminLogout() {
     showScreen("welcomeScreen");
 }
 
+    async function loadAdminDashboard() {
+    const content = document.getElementById("adminContent");
+
+    content.textContent = "Завантаження анкет...";
+
+    const { data: responses, error } = await db
+        .from("responses")
+        .select("id, respondent_name, final_message, submitted_at")
+        .order("submitted_at", { ascending: false });
+
+    if (error) {
+        console.error(error);
+        content.textContent = "Не вдалося завантажити анкети.";
+        return;
+    }
+
+    content.innerHTML = "";
+
+    const title = document.createElement("h3");
+    title.textContent = "Отримані анкети ♡";
+    content.appendChild(title);
+
+    if (!responses || responses.length === 0) {
+        content.appendChild(
+            document.createTextNode("Поки що анкет немає.")
+        );
+        return;
+    }
+
+    responses.forEach(response => {
+        const card = document.createElement("div");
+
+        card.style.margin = "20px 0";
+        card.style.padding = "18px";
+        card.style.border = "1px solid rgba(255,255,255,0.2)";
+        card.style.borderRadius = "12px";
+
+        const name = document.createElement("h3");
+        name.textContent = response.respondent_name;
+
+        const date = document.createElement("p");
+        date.textContent = new Date(
+            response.submitted_at
+        ).toLocaleString("uk-UA");
+
+        const button = document.createElement("button");
+        button.textContent = "Переглянути відповіді";
+        button.onclick = () => openResponse(response.id);
+
+        card.appendChild(name);
+        card.appendChild(date);
+        card.appendChild(button);
+
+        content.appendChild(card);
+    });
+}
+
 </script>
 
     <!-- ADMIN LOGIN -->
