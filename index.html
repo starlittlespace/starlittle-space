@@ -1205,6 +1205,41 @@ document.getElementById("editFinalIntro").value =
 
 document.getElementById("editFinalPlaceholder").value =
     settings.final_placeholder;
+        // Завантажуємо історію версій анкети
+const { data: versions, error: versionsError } = await db
+    .from("questionnaire_versions")
+    .select("id, version_name, is_active, created_at")
+    .order("created_at", { ascending: false });
+
+if (versionsError) throw versionsError;
+
+const history = document.getElementById("versionHistory");
+history.innerHTML = "";
+
+versions.forEach(version => {
+    const item = document.createElement("div");
+    item.style.margin = "15px 0";
+    item.style.padding = "15px";
+    item.style.border = "1px solid rgba(255,255,255,0.2)";
+    item.style.borderRadius = "12px";
+
+    const name = document.createElement("h4");
+    name.textContent = version.version_name;
+
+    const date = document.createElement("p");
+    date.textContent = new Date(version.created_at).toLocaleString("uk-UA");
+
+    const status = document.createElement("p");
+    status.textContent = version.is_active
+        ? "✧ Активна версія"
+        : "Попередня версія";
+
+    item.appendChild(name);
+    item.appendChild(date);
+    item.appendChild(status);
+
+    history.appendChild(item);
+});
 
     } catch (error) {
         console.error(error);
