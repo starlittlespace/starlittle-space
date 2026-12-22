@@ -1094,6 +1094,69 @@ content.appendChild(addButton);
 function backToAdmin() {
     showScreen("adminDashboard");
 }
+    async function moveQuestion(questionId, direction) {
+    try {
+        // Знаходимо потрібне запитання
+        const { data: current, error: currentError } = await db
+            .from("questions")
+            .select("id, section_id, sort_order")
+            .eq("id", questionId)
+            .single();
+
+        if (currentError) throw currentError;
+
+        // Завантажуємо всі запитання цього розділу
+        const { data: questions, error: questionsError } = await db
+            .from("questions")
+            .select("id, sort_order")
+            .eq("section_id", current.section_id)
+            .order("sort_order");
+
+        if (questionsError) throw questionsError;
+
+        const index = questions.findIndex(q => q.id === questionId);
+
+        const otherIndex = direction === "up"
+            ? index - 1
+            : index + 1;
+
+        // Перевіряємо, чи є куди переміщувати
+        if (otherIndex < 0 || otherIndex >= questions.length) {
+            return;
+        }
+
+        const other = questions[otherIndex];
+
+        // Тимчасово звільняємо місце
+        const { error: firstError } = await db
+            .from("questions")
+            .update({ sort_order: -999999 })
+            .eq("id", current.id);
+
+        if (firstError) throw firstError;
+
+        // Міняємо порядок
+        const { error: secondError } = await db
+            .from("questions")
+            .update({ sort_order: current.sort_order })
+            .eq("id", other.id);
+
+        if (secondError) throw secondError;
+
+        const { error: thirdError } = await db
+            .from("questions")
+            .update({ sort_order: other.sort_order })
+            .eq("id", current.id);
+
+        if (thirdError) throw thirdError;
+
+        await openQuestionManager();
+
+    } catch (error) {
+        console.error(error);
+        alert("Не вдалося перемістити запитання: " + error.message);
+    }
+}
     async function createNewVersion() {
     const versionName = prompt(
         "Введи назву нової версії анкети:"
