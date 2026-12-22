@@ -1084,6 +1084,45 @@ content.appendChild(addButton);
 function backToAdmin() {
     showScreen("adminDashboard");
 }
+    async function createNewVersion() {
+    const versionName = prompt(
+        "Введи назву нової версії анкети:"
+    );
+
+    if (versionName === null) return;
+
+    if (!versionName.trim()) {
+        alert("Потрібно вказати назву версії.");
+        return;
+    }
+
+    const confirmed = confirm(
+        "Створити нову версію анкети?\n\n" +
+        "Попередня версія буде збережена разом із відповідями друзів."
+    );
+
+    if (!confirmed) return;
+
+    try {
+        const { data, error } = await db.rpc(
+            "create_new_questionnaire_version",
+            {
+                p_version_name: versionName.trim()
+            }
+        );
+
+        if (error) throw error;
+
+        alert("Нову версію успішно створено! ♡");
+
+        await openQuestionManager();
+
+    } catch (error) {
+        console.error(error);
+        alert("Не вдалося створити версію: " + error.message);
+    }
+}
+    
     // Додавання нового запитання
 async function addNewQuestion(sectionId) {
     const questionText = prompt("Напиши текст нового запитання:");
@@ -1225,6 +1264,21 @@ async function addNewQuestion(sectionId) {
     <div id="questionManagerContent">
         Завантаження...
     </div>
+
+    <div style="margin-top: 35px;">
+    <div class="divider"></div>
+
+    <h3>Версії анкети ✧</h3>
+
+    <p class="description">
+        Створи нову версію, щоб змінювати запитання,
+        не впливаючи на вже отримані відповіді.
+    </p>
+
+    <button onclick="createNewVersion()">
+        Створити нову версію ♡
+    </button>
+</div>
 
     <button class="back-button" onclick="backToAdmin()">
         Повернутися до адміністративної панелі
