@@ -1065,6 +1065,12 @@ async function openQuestionManager() {
     item.appendChild(saveButton);
     content.appendChild(item);
 });
+            const addButton = document.createElement("button");
+addButton.textContent = "+ Додати запитання";
+
+addButton.onclick = () => addNewQuestion(section.id);
+
+content.appendChild(addButton);
         }
 
     } catch (error) {
@@ -1077,6 +1083,53 @@ async function openQuestionManager() {
 // Повернення до адміністративної панелі
 function backToAdmin() {
     showScreen("adminDashboard");
+}
+    // Додавання нового запитання
+async function addNewQuestion(sectionId) {
+    const questionText = prompt("Напиши текст нового запитання:");
+
+    if (questionText === null) return;
+
+    if (!questionText.trim()) {
+        alert("Запитання не може бути порожнім.");
+        return;
+    }
+
+    try {
+        // Дізнаємося останній порядковий номер
+        const { data: existingQuestions, error: fetchError } = await db
+            .from("questions")
+            .select("sort_order")
+            .eq("section_id", sectionId)
+            .order("sort_order", { ascending: false })
+            .limit(1);
+
+        if (fetchError) throw fetchError;
+
+        const nextOrder = existingQuestions.length > 0
+            ? existingQuestions[0].sort_order + 1
+            : 1;
+
+        // Створюємо нове запитання
+        const { error: insertError } = await db
+            .from("questions")
+            .insert({
+                section_id: sectionId,
+                question_text: questionText.trim(),
+                sort_order: nextOrder,
+                is_required: false
+            });
+
+        if (insertError) throw insertError;
+
+        alert("Нове запитання додано! ♡");
+
+        await openQuestionManager();
+
+    } catch (error) {
+        console.error(error);
+        alert("Не вдалося додати запитання: " + error.message);
+    }
 }
 
 </script>
