@@ -1021,9 +1021,11 @@ function backToResponses() {
 
     <p>Адміністративна панель Starlittle space</p>
 
-    <div id="adminContent">
-        Завантаження...
-    </div>
+<button onclick="openQuestionManager()">
+    Керувати анкетою ✧
+</button>
+
+<div id="adminContent">Завантаження...</div>
 
         <div id="responseDetails" style="display:none; margin-top:30px;">
 
@@ -1050,6 +1052,25 @@ function backToResponses() {
 </div>
 
         <button onclick="adminLogout()">Вийти</button>
+
+</section>
+
+    <!-- QUESTION MANAGER -->
+<section id="questionManagerScreen" class="screen">
+
+    <h2>Керування анкетою ✧</h2>
+
+    <p class="description">
+        Тут ти зможеш змінювати запитання свого простору.
+    </p>
+
+    <div id="questionManagerContent">
+        Завантаження...
+    </div>
+
+    <button class="back-button" onclick="backToAdmin()">
+        Повернутися до адміністративної панелі
+    </button>
 
 </section>
 
