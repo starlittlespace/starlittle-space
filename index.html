@@ -1063,6 +1063,16 @@ async function openQuestionManager() {
     };
 
     item.appendChild(saveButton);
+                const upButton = document.createElement("button");
+upButton.textContent = "↑ Вище";
+upButton.onclick = () => moveQuestion(question.id, "up");
+
+const downButton = document.createElement("button");
+downButton.textContent = "↓ Нижче";
+downButton.onclick = () => moveQuestion(question.id, "down");
+
+item.appendChild(upButton);
+item.appendChild(downButton);
     content.appendChild(item);
 });
             const addButton = document.createElement("button");
