@@ -1073,6 +1073,12 @@ downButton.onclick = () => moveQuestion(question.id, "down");
 
 item.appendChild(upButton);
 item.appendChild(downButton);
+                const deleteButton = document.createElement("button");
+deleteButton.textContent = "Видалити";
+deleteButton.style.background = "rgba(180, 60, 80, 0.25)";
+deleteButton.onclick = () => deleteQuestion(question.id);
+
+item.appendChild(deleteButton);
     content.appendChild(item);
 });
             const addButton = document.createElement("button");
@@ -1155,6 +1161,31 @@ function backToAdmin() {
     } catch (error) {
         console.error(error);
         alert("Не вдалося перемістити запитання: " + error.message);
+    }
+}
+    async function deleteQuestion(questionId) {
+    const confirmed = confirm(
+        "Ти справді хочеш прибрати це запитання з анкети?\n\n" +
+        "Старі відповіді друзів залишаться збереженими."
+    );
+
+    if (!confirmed) return;
+
+    try {
+        const { error } = await db
+            .from("questions")
+            .update({ is_deleted: true })
+            .eq("id", questionId);
+
+        if (error) throw error;
+
+        alert("Запитання переміщено до архіву! ♡");
+
+        await openQuestionManager();
+
+    } catch (error) {
+        console.error(error);
+        alert("Не вдалося прибрати запитання: " + error.message);
     }
 }
     async function createNewVersion() {
